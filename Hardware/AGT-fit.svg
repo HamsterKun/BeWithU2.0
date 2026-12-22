@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="648" viewBox="0 0 1000 648">
+<style>text{font-family:'Microsoft YaHei',sans-serif;fill:#21363a} .small{font-size:15px} .bold{font-size:21px;font-weight:bold}</style>
+<rect width="1000" height="648" fill="#f8f6ef"/>
+<text x="42" y="51" font-size="26" font-weight="bold">HL050IHD9084AGT　盖板与模组的位置</text>
+<text x="43" y="83" class="small">按 DWG 名义尺寸绘制　/　单位 mm　/　排线朝下　/　非加工图</text>
+<defs><path id="cg" d="M12.944 0 H90.426 A12.944 12.944 0 0 1 103.37 12.944 V91.026 A12.344 12.344 0 0 1 91.026 103.37 H12.344 A12.344 12.344 0 0 1 0 91.026 V12.944 A12.944 12.944 0 0 1 12.944 0Z"/></defs>
+<g transform="translate(44 145) scale(4)">
+<use href="#cg" fill="#243739"/>
+<path fill="#d5e7dc" d="M13.145 5.751H90.225a7.394 7.394 0 0 1 7.394 7.394V91.025a6.594 6.594 0 0 1 -6.594 6.594H12.345a6.594 6.594 0 0 1 -6.594 -6.594V13.145a7.394 7.394 0 0 1 7.394 -7.394Z"/>
+<rect x="6.685" y="6.685" width="90" height="90" fill="none" stroke="#c34f2b" stroke-width=".42" stroke-dasharray="2 1"/>
+</g>
+<g transform="translate(538 145) scale(4)">
+<use href="#cg" fill="#368477"/>
+<rect x="4.851" y="4.851" width="93.668" height="96.868" rx="7.5" fill="#dae2e4"/>
+<path d="M33 101H70V109H59.5V116H44V109H33Z" fill="#d89042"/>
+</g>
+<g text-anchor="middle">
+<text x="251" y="126" class="bold">正面 · 103.37 见方</text><text x="745" y="126" class="bold">背面 · 玻璃外伸量</text>
+<text x="251" y="325" class="bold">显示区 91.368 × 91.368</text>
+<text x="251" y="358">盖板透光窗 91.868 × 91.868</text>
+<text x="251" y="394" style="fill:#ac4529">虚线为假设的 90 方形木框开口</text>
+<text x="745" y="196">↑ 上 4.85</text><text x="745" y="318" class="bold">液晶模组 93.67 × 96.87</text>
+<text x="745" y="361">← 左 4.85　　　　　右 4.85 →</text>
+<text x="745" y="506">下 1.65 ↓</text><text x="831" y="595">排线示意</text>
+<text x="251" y="602" class="small">直边遮画面约 0.68，尖角处仍可能露黑。</text>
+<text x="745" y="630" class="small">绿色是几何外伸区，实际承力范围需另核。</text></g></svg>

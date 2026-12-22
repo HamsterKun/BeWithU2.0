@@ -1,0 +1,101 @@
+(version 1)
+(rule "0.45/0.3 mm vias in tight areas"
+  (condition "A.Type == 'Via' && A.Diameter < 0.46mm")
+  (constraint clearance (min 0.17mm)))
+(rule "U301 LGA nominal pad gap only"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U301') && B.memberOfFootprint('U301')")
+  (constraint clearance (min 0.15mm)))
+(rule "U101 QFN nominal pad gap only"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U101') && B.memberOfFootprint('U101')")
+  (constraint clearance (min 0.15mm)))
+(rule "U101 0.35 mm clock escape"
+ (condition "A.NetName == '/P4 core/XTAL_P' && B.NetName == '/P4 core/XTAL_N'")
+ (constraint clearance (min 0.15mm)))
+(rule "U101 clock escape next to QFN pads"
+ (condition "A.Type == 'Pad' && A.memberOfFootprint('U101') && B.Type == 'Track' && (B.NetName == '/P4 core/XTAL_P' || B.NetName == '/P4 core/XTAL_N')")
+ (constraint clearance (min 0.15mm)))
+(rule "QSPI U101 pad escape"
+ (condition "A.Type == 'Pad' && A.memberOfFootprint('U101') && B.Type == 'Track' && B.NetName == '/P4 core/SPI_*'")
+ (constraint clearance (min 0.15mm)))
+(rule "QSPI 0.35 pitch fan-out"
+ (condition "A.Type == 'Track' && B.Type == 'Track' && A.NetName == '/P4 core/SPI_*' && B.NetName == '/P4 core/SPI_*'")
+ (constraint clearance (min 0.15mm)))
+(rule "U101 flash supply escape"
+ (condition "B.NetName == '/P4 core/VDD_FLASH' && B.Type == 'Track' && ((A.Type == 'Pad' && A.memberOfFootprint('U101')) || (A.Type == 'Track' && A.NetName == '/P4 core/SPI_*'))")
+ (constraint clearance (min 0.15mm)))
+(rule "P4 core pad escape 0.35 pitch"
+ (condition "A.Type == 'Pad' && A.memberOfFootprint('U101') && B.Type == 'Track' && (B.NetName == '/P4 core/*DCDC' || B.NetName == '/P4 core/VDD_HP' || B.NetName == '/P4 core/HP_54')")
+ (constraint clearance (min 0.15mm)))
+(rule "U101 3V3 pad escape"
+ (condition "A.Type == 'Pad' && A.memberOfFootprint('U101') && B.Type == 'Track' && B.NetName == '/3V3_SYS'")
+ (constraint clearance (min 0.15mm)))
+(rule "U101 adjacent 3V3 and core escapes"
+ (condition "A.Type == 'Track' && B.Type == 'Track' && A.NetName == '/3V3_SYS' && (B.NetName == '/P4 core/FB_DCDC' || B.NetName == '/P4 core/VDD_HP')")
+ (constraint clearance (min 0.15mm)))
+(rule "P4 SDIO QFN breakout"
+ (condition "B.Type == 'Track' && B.NetName == '/P4 core/SD_*' && ((A.Type == 'Pad' && A.memberOfFootprint('U101')) || (A.Type == 'Track' && (A.NetName == '/P4 core/SD_*' || A.NetName == '/3V3_SYS')))")
+ (constraint clearance (min 0.15mm)))
+(rule "P4 WLAN enable breakout"
+ (condition "B.Type == 'Track' && B.NetName == '/P4 core/WLAN_EN' && ((A.Type == 'Pad' && A.memberOfFootprint('U101')) || (A.Type == 'Track' && A.NetName == '/P4 core/XTAL_N'))")
+ (constraint clearance (min 0.15mm)))
+(rule "U101 0.35 mm pitch escape, any net"
+ (condition "A.Type == 'Pad' && A.memberOfFootprint('U101') && (B.Type == 'Track' || B.Type == 'Via')")
+ (constraint clearance (min 0.15mm)))
+(rule "U101 pad-entry stubs at 0.35 mm pitch"
+ (condition "A.Type == 'Track' && B.Type == 'Track' && A.intersectsCourtyard('U101') && B.intersectsCourtyard('U101')")
+ (constraint clearance (min 0.15mm)))
+(rule "DSI_REXT beside QSPI fan-out"
+ (condition "A.NetName == '/P4 core/DSI_REXT' && B.NetName == '/P4 core/SPI_*'")
+ (constraint clearance (min 0.15mm)))
+(rule "UART0 pair leaving U101 at 0.35 mm pitch"
+ (condition "A.NetName == '/P4 core/UART0_TX' && B.NetName == '/P4 core/UART0_RX'")
+ (constraint clearance (min 0.15mm)))
+(rule "TF microSD fan-out at 0.35 mm pitch"
+ (condition "A.Type == 'Track' && B.Type == 'Track' && A.NetName == '/TF_*' && B.NetName == '/TF_*'")
+ (constraint clearance (min 0.15mm)))
+(rule "TF_CD beside crystal load cap C106"
+ (condition "A.NetName == '/TF_CD' && B.memberOfFootprint('C106')")
+ (constraint clearance (min 0.15mm)))
+
+(rule "U701 ground bond breakout"
+ (condition "A.Type == 'Pad' && A.memberOfFootprint('U701') && B.Type == 'Track' && B.NetName == '/GND'")
+ (constraint clearance (min 0.15mm)))
+
+(rule "J801 0.5 mm pitch pad gaps"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('J801') && B.memberOfFootprint('J801')")
+ (constraint clearance (min 0.15mm)))
+
+(rule "U803 VSSOP 0.5 mm pitch pad gaps"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U803') && B.memberOfFootprint('U803')")
+ (constraint clearance (min 0.15mm)))
+
+(rule "Camera CSI 0201 jumper pad gaps"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.memberOfFootprint('R807') && B.memberOfFootprint('R807')) || (A.memberOfFootprint('R808') && B.memberOfFootprint('R808')) || (A.memberOfFootprint('R809') && B.memberOfFootprint('R809')) || (A.memberOfFootprint('R810') && B.memberOfFootprint('R810')) || (A.memberOfFootprint('R811') && B.memberOfFootprint('R811')) || (A.memberOfFootprint('R812') && B.memberOfFootprint('R812')))")
+ (constraint clearance (min 0.18mm)))
+
+(rule "U101 CSI breakout at 0.35 mm pitch"
+ (layer F.Cu)
+ (condition "A.Type == 'Track' && B.Type == 'Track' && A.intersectsArea('U101_CSI_fanout') && B.intersectsArea('U101_CSI_fanout')")
+ (constraint clearance (min 0.15mm)))
+
+(rule "J601 0.5 mm pitch pad gaps"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('J601') && B.memberOfFootprint('J601')")
+ (constraint clearance (min 0.15mm)))
+
+(rule "U603 VSSOP 0.5 mm pitch pad gaps"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U603') && B.memberOfFootprint('U603')")
+ (constraint clearance (min 0.15mm)))
+
+(rule "U101 DSI fanout at 0.35 mm pitch"
+ (condition "(A.Type == 'Track' || A.Type == 'Via') && (B.Type == 'Track' || B.Type == 'Via') && A.intersectsArea('U101_DSI_fanout') && B.intersectsArea('U101_DSI_fanout')")
+ (constraint clearance (min 0.15mm)))
+
+(rule "Outer GND pour stays 0.5 mm off controlled-impedance and crystal nets"
+ (layer outer)
+ (condition "A.Type == 'Zone' && A.NetName == '/GND' && B.Type == 'Track' && (B.NetName == '*CSI_*' || B.NetName == 'LCD_D*' || B.NetName == 'LCD_CLK*' || B.NetName == '/USB_D*' || B.NetName == '/P4 core/SD_*' || B.NetName == '/P4 core/XTAL_*')")
+ (constraint clearance (min 0.5mm)))
+
+(rule "F.Cu GND pour is a secondary connection, one spoke is enough"
+ (layer "F.Cu")
+ (condition "A.NetName == '/GND'")
+ (constraint min_resolved_spokes 1))

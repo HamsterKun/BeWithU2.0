@@ -1,0 +1,11 @@
+# KiCad
+*.kicad_prl
+*.lck
+*-backups/
+.history/
+fp-info-cache
+~$*
+
+# Python
+__pycache__/
+*.pyc
